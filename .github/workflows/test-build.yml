@@ -39,7 +39,7 @@ jobs:
       - name: Find bundle
         id: bundle
         run: |
-          file=$(ls patches/build/libs/*.mpp | head -n 1)
+          file=$(ls patches/build/libs/patches-*.mpp | grep -v -e javadoc -e sources | head -n 1)
           echo "file=$file" >> "$GITHUB_OUTPUT"
           echo "tag=test-build-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
