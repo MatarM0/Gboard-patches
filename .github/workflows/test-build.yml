@@ -1,0 +1,54 @@
+name: Test build
+
+# Builds the patches bundle from this branch and publishes it as a prerelease,
+# so the .mpp can be loaded into Morphe for testing.
+on:
+  push:
+    branches:
+      - ci/test-build
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build test .mpp
+    permissions:
+      contents: write
+      packages: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build
+        env:
+          GITHUB_ACTOR: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:buildAndroid
+
+      - name: Find bundle
+        id: bundle
+        run: |
+          file=$(ls patches/build/libs/*.mpp | head -n 1)
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+          echo "tag=test-build-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish test prerelease
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.bundle.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Test build ${{ steps.bundle.outputs.tag }}
+          body: Test build of ${{ github.sha }} for loading into Morphe. Not an official release.
+          prerelease: true
+          files: ${{ steps.bundle.outputs.file }}
