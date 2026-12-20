@@ -1130,8 +1130,8 @@
     <string name="gboard_patches_fixed_toolbar_direction_value_summary">所有語言都使用的方向。</string>
     <string name="gboard_patches_fixed_toolbar_direction_ltr">從左到右</string>
     <string name="gboard_patches_fixed_toolbar_direction_rtl">從右到左</string>
-    <string name="gboard_patches_fixed_toolbar_direction_steady_title">切換語言時保持應用程式畫面穩定</string>
-    <string name="gboard_patches_fixed_toolbar_direction_steady_summary">切換語言時 Gboard 重建表情符號列會短暫縮小鍵盤區域，讓應用程式的輸入框跳動。此選項會短暫保留鍵盤區域，讓畫面保持不動。下次開啟鍵盤時生效。</string>
+    <string name="gboard_patches_fixed_toolbar_direction_steady_title">平順切換語言</string>
+    <string name="gboard_patches_fixed_toolbar_direction_steady_summary">切換語言時 Gboard 會重建表情符號列，使該列閃爍、應用程式的輸入框跳動。此選項會在新的列準備好之前保持該列與鍵盤區域不動。下次開啟鍵盤時生效。</string>
     <string name="gboard_patches_spacebar_logo_icon_google_color">Google G (全彩)</string>
     <string name="gboard_patches_spacebar_logo_icon_image">自訂圖片</string>
     <string name="gboard_patches_spacebar_image_import">匯入圖片</string>
