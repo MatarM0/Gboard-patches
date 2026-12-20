@@ -1130,6 +1130,8 @@
     <string name="gboard_patches_fixed_toolbar_direction_value_summary">The direction used for every language.</string>
     <string name="gboard_patches_fixed_toolbar_direction_ltr">Left to right</string>
     <string name="gboard_patches_fixed_toolbar_direction_rtl">Right to left</string>
+    <string name="gboard_patches_fixed_toolbar_direction_steady_title">Keep the app steady when switching languages</string>
+    <string name="gboard_patches_fixed_toolbar_direction_steady_summary">Gboard briefly shrinks the keyboard area while it rebuilds the emoji row on a language switch, so the text box in the app jumps. Holds the keyboard area for a moment so it stays put. Takes effect the next time the keyboard opens.</string>
     <string name="gboard_patches_spacebar_logo_icon_google_color">Google G (color)</string>
     <string name="gboard_patches_spacebar_logo_icon_image">Custom image</string>
     <string name="gboard_patches_spacebar_image_import">Import image</string>

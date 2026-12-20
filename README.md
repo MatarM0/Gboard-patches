@@ -113,7 +113,7 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 <details>
   <summary><code>Fixed Toolbar Direction</code></summary>
 
-  Keep the toolbar row above the keyboard in one direction when you switch between right-to-left languages (such as Arabic or Hebrew) and left-to-right ones, instead of letting Gboard mirror it. Choose left to right or right to left in Keyboard Layout. The suggestion strip that shares that row and the emoji fast access row above it keep the same direction too.
+  Keep the toolbar row above the keyboard in one direction when you switch between right-to-left languages (such as Arabic or Hebrew) and left-to-right ones, instead of letting Gboard mirror it. Choose left to right or right to left in Keyboard Layout. The suggestion strip that shares that row and the emoji fast access row above it keep the same direction too. It can also keep the app steady while switching languages: Gboard briefly shrinks the keyboard area while it rebuilds the emoji row, which makes the text box in the app jump, and the patch holds the keyboard area for that moment.
 </details>
 
 <details>

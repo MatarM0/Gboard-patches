@@ -1130,6 +1130,8 @@
     <string name="gboard_patches_fixed_toolbar_direction_value_summary">所有语言都使用的方向。</string>
     <string name="gboard_patches_fixed_toolbar_direction_ltr">从左到右</string>
     <string name="gboard_patches_fixed_toolbar_direction_rtl">从右到左</string>
+    <string name="gboard_patches_fixed_toolbar_direction_steady_title">切换语言时保持应用画面稳定</string>
+    <string name="gboard_patches_fixed_toolbar_direction_steady_summary">切换语言时 Gboard 重建表情符号栏会短暂缩小键盘区域，使应用的输入框跳动。此选项会短暂保留键盘区域，使画面保持不动。下次打开键盘时生效。</string>
     <string name="gboard_patches_spacebar_logo_icon_google_color">Google G（彩色）</string>
     <string name="gboard_patches_spacebar_logo_icon_image">自定义图片</string>
     <string name="gboard_patches_spacebar_image_import">导入图片</string>

@@ -38,7 +38,7 @@ public final class GboardToolbarDirectionRuntime {
     /** Consecutive cancelled frames allowed before giving up on a view that keeps flipping back. */
     private static final int MAX_CANCELLED_FRAMES = 2;
 
-    private static volatile GboardToolbarDirectionSettings.Snapshot activeSnapshot =
+    static volatile GboardToolbarDirectionSettings.Snapshot activeSnapshot =
             GboardToolbarDirectionSettings.Snapshot.STOCK;
 
     // Main-thread state.
@@ -61,6 +61,7 @@ public final class GboardToolbarDirectionRuntime {
             if (!(receiver instanceof InputMethodService service)) return;
             GboardToolbarDirectionSettings.Snapshot snapshot = readSnapshot(service);
             activeSnapshot = snapshot;
+            GboardSteadyInsetsRuntime.reset();
             runOnMain(() -> attach(service, snapshot, ++startGeneration, 0));
         } catch (Throwable failure) {
             logWarningSafely("Fixed toolbar direction start hook failed", failure);
