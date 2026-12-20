@@ -34,7 +34,7 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid
+        run: ./gradlew :patches:buildAndroid generatePatchesList
 
       - name: Find bundle
         id: bundle
