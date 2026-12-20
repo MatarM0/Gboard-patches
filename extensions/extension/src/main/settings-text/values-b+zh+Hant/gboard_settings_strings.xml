@@ -1125,7 +1125,7 @@
     <string name="gboard_patches_fixed_toolbar_direction_entry_summary">在從右到左與從左到右語言之間切換時，工具列不會跟著翻轉。</string>
     <string name="gboard_patches_fixed_toolbar_direction_summary">Gboard 會依目前語言鏡像翻轉鍵盤上方的工具列。改為在所有語言中維持同一個方向。</string>
     <string name="gboard_patches_fixed_toolbar_direction_enabled_title">固定工具列方向</string>
-    <string name="gboard_patches_fixed_toolbar_direction_enabled_summary">切換鍵盤語言時，工具列與候選字列不再鏡像翻轉。下次開啟鍵盤時生效。</string>
+    <string name="gboard_patches_fixed_toolbar_direction_enabled_summary">切換鍵盤語言時，工具列、候選字列及其上方的表情符號列不再鏡像翻轉。下次開啟鍵盤時生效。</string>
     <string name="gboard_patches_fixed_toolbar_direction_value_title">工具列方向</string>
     <string name="gboard_patches_fixed_toolbar_direction_value_summary">所有語言都使用的方向。</string>
     <string name="gboard_patches_fixed_toolbar_direction_ltr">從左到右</string>
