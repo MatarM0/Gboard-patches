@@ -1256,7 +1256,8 @@
             "editing_ap_onstartinputview"
           ],
           "runtime_calls": [
-            "FIXED_TOOLBAR_DIRECTION_START"
+            "FIXED_TOOLBAR_DIRECTION_START",
+            "FIXED_TOOLBAR_DIRECTION_AFTER_COMPUTE_INSETS"
           ]
         }
       ]

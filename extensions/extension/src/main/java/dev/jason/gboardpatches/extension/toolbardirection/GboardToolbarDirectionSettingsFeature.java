@@ -20,6 +20,8 @@ public final class GboardToolbarDirectionSettingsFeature
     private final String enabledSummary;
     private final String directionTitle;
     private final String directionSummary;
+    private final String steadyTitle;
+    private final String steadySummary;
     private final String ltrLabel;
     private final String rtlLabel;
     private final String badge;
@@ -38,6 +40,10 @@ public final class GboardToolbarDirectionSettingsFeature
                 R.string.gboard_patches_fixed_toolbar_direction_value_title);
         directionSummary = text(context,
                 R.string.gboard_patches_fixed_toolbar_direction_value_summary);
+        steadyTitle = text(context,
+                R.string.gboard_patches_fixed_toolbar_direction_steady_title);
+        steadySummary = text(context,
+                R.string.gboard_patches_fixed_toolbar_direction_steady_summary);
         ltrLabel = text(context, R.string.gboard_patches_fixed_toolbar_direction_ltr);
         rtlLabel = text(context, R.string.gboard_patches_fixed_toolbar_direction_rtl);
         badge = text(context, R.string.gboard_patches_header_badge);
@@ -65,6 +71,7 @@ public final class GboardToolbarDirectionSettingsFeature
                     GboardToolbarDirectionSettings.read(context);
             boolean available = snapshot != null;
             boolean enabled = available && snapshot.enabled;
+            boolean steady = available && snapshot.steadyInsets;
             String direction = available
                     ? snapshot.direction : GboardToolbarDirectionSettings.DEFAULT_DIRECTION;
             String directionLabel = GboardToolbarDirectionSettings.DIRECTION_RTL.equals(direction)
@@ -97,7 +104,14 @@ public final class GboardToolbarDirectionSettingsFeature
                                                         GboardToolbarDirectionSettings
                                                                 .writeDirection(context, selected);
                                                         GboardPatchesSettingsContract.refresh(host);
-                                                    }))))),
+                                                    })),
+                                    new GboardPatchesSettingsContract.ToggleRow(
+                                            steadyTitle, steadySummary, available, steady,
+                                            value -> {
+                                                GboardToolbarDirectionSettings.writeSteadyInsets(
+                                                        context, value);
+                                                GboardPatchesSettingsContract.refresh(host);
+                                            })))),
                     GboardPatchesSettingsContract.RefreshPolicy.none(),
                     GboardPatchesSettingsContract.PanelStyle.FLAT);
         } catch (Throwable unavailable) {

@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-20T07:50:16",
   "description": "### ✨ New Features\n\n* **Gboard:** **Emoji Fast Access in All Apps**: show the emoji fast access row above the keyboard in every app. Turn it on or off in Keyboard Tools & Shortcuts.\n* **Gboard:** **Fixed Toolbar Direction**: keep the toolbar row above the keyboard in one direction when switching between right-to-left and left-to-right languages. Choose left to right or right to left in Keyboard Layout.\n\nFork release of MatarM0/Gboard-patches, based on upstream 5.1.0.",
-  "download_url": "https://github.com/MatarM0/Gboard-patches/releases/download/v5.1.1/patches-5.1.1.mpp",
+  "download_url": "https://github.com/MatarM0/Gboard-patches/releases/download/v5.1.2/patches-5.1.2.mpp",
   "signature_download_url": "",
-  "version": "5.1.1"
+  "version": "5.1.2"
 }
