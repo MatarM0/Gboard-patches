@@ -87,9 +87,10 @@ public final class GboardToolbarDirectionRuntime {
             GboardToolbarDirectionSettings.Snapshot snapshot, long generation, int attempt) {
         try {
             if (generation != startGeneration) return;
-            if (!snapshot.enabled) {
+            if (!snapshot.enabled) restoreForcedViews();
+            if (!snapshot.steadyInsets) GboardRowSnapshotRuntime.clear();
+            if (!snapshot.enabled && !snapshot.steadyInsets) {
                 detachObserver();
-                restoreForcedViews();
                 return;
             }
             View root = inputRoot(service);
@@ -103,7 +104,7 @@ public final class GboardToolbarDirectionRuntime {
                 scheduleRetry(service, snapshot, generation, attempt);
                 return;
             }
-            enforceHeaderArea(header, snapshot.layoutDirection());
+            if (snapshot.enabled) enforceHeaderArea(header, snapshot.layoutDirection());
         } catch (Throwable failure) {
             logWarningSafely("Failed to fix toolbar direction", failure);
         }
@@ -151,11 +152,15 @@ public final class GboardToolbarDirectionRuntime {
 
     private static boolean onPreDraw(WeakReference<View> rootRef) {
         try {
-            if (!layoutDirty) return true;
-            layoutDirty = false;
             GboardToolbarDirectionSettings.Snapshot snapshot = activeSnapshot;
             View root = rootRef.get();
-            if (!snapshot.enabled || root == null) return true;
+            if (root == null) return true;
+            if (snapshot.steadyInsets) {
+                GboardRowSnapshotRuntime.onFrame(root, findHeaderHolder(root));
+            }
+            if (!layoutDirty) return true;
+            layoutDirty = false;
+            if (!snapshot.enabled) return true;
             View header = findHeaderHolder(root);
             if (header == null || !enforceHeaderArea(header, snapshot.layoutDirection())) {
                 cancelledFrames = 0;
