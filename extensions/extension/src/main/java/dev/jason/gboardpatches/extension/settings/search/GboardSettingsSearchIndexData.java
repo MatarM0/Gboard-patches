@@ -272,6 +272,7 @@ final class GboardSettingsSearchIndexData {
             {40, R.string.gboard_patches_fixed_toolbar_direction_title, R.string.gboard_patches_fixed_toolbar_direction_entry_summary, 1},
             {40, R.string.gboard_patches_fixed_toolbar_direction_enabled_title, R.string.gboard_patches_fixed_toolbar_direction_enabled_summary, 0},
             {40, R.string.gboard_patches_fixed_toolbar_direction_value_title, R.string.gboard_patches_fixed_toolbar_direction_value_summary, 0},
+            {40, R.string.gboard_patches_fixed_toolbar_direction_steady_title, R.string.gboard_patches_fixed_toolbar_direction_steady_summary, 0},
             {41, R.string.gboard_patches_clipboard_title, R.string.gboard_patches_clipboard_summary, 1},
             {41, R.string.gboard_patches_clipboard_show_sensitive_content_title, R.string.gboard_patches_clipboard_show_sensitive_content_summary, 0},
             {41, R.string.gboard_patches_clipboard_card_preview_limit_title, R.string.gboard_patches_clipboard_card_preview_limit_summary, 0},
