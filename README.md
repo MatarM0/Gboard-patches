@@ -111,6 +111,12 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 </details>
 
 <details>
+  <summary><code>Fixed Toolbar Direction</code></summary>
+
+  Keep the toolbar row above the keyboard in one direction when you switch between right-to-left languages (such as Arabic or Hebrew) and left-to-right ones, instead of letting Gboard mirror it. Choose left to right or right to left in Keyboard Layout. The suggestion strip shares that row, so it keeps the same direction too.
+</details>
+
+<details>
   <summary><code>Incognito Mode Toggle</code></summary>
 
   Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.
