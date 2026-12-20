@@ -31,6 +31,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     TOP_ROW_PANEL_END("Ldev/jason/gboardpatches/extension/toprowswipe/GboardTopRowPanelRuntime;->end()V"),
     SECOND_TOOLBAR_START("Ldev/jason/gboardpatches/extension/secondtoolbar/GboardSecondToolbarLifecycleRuntime;->start(Ljava/lang/Object;)V"),
     SECOND_TOOLBAR_END("Ldev/jason/gboardpatches/extension/secondtoolbar/GboardSecondToolbarLifecycleRuntime;->end()V"),
+    FIXED_TOOLBAR_DIRECTION_START("Ldev/jason/gboardpatches/extension/toolbardirection/GboardToolbarDirectionRuntime;->start(Ljava/lang/Object;)V"),
     ACCESS_POINT_COUNT_RUNTIME_APPLY_FLAG_VALUE("Ldev/jason/gboardpatches/extension/accesspointcount/GboardAccessPointCountRuntime;->applyFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
     ACCESSIBILITY_LAYOUT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE("Ldev/jason/gboardpatches/extension/accessibilitylayout/GboardAccessibilityLayoutRuntime;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
     ACCESS_POINT_CONTRIBUTIONS_AFTER_CONTROLLER_CREATED("Ldev/jason/gboardpatches/extension/accesspoint/GboardAccessPointContributionsRuntime;->afterControllerCreated(Ljava/lang/Object;Landroid/content/Context;)V"),

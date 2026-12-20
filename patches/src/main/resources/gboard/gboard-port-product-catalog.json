@@ -1232,6 +1232,36 @@
       ]
     },
     {
+      "feature_id": "fixed_toolbar_direction",
+      "public_patch_name": "Fixed Toolbar Direction",
+      "feature_marker": "dev.jason.gboardpatches.feature.fixed_toolbar_direction",
+      "target_family_ids": [
+        "editingaccesspoints",
+        "toolbardirection"
+      ],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/editingaccesspoints/GboardEditingAccessPointsTargets.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/toolbardirection/GboardToolbarDirectionFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/toolbardirection/GboardToolbarDirectionLifecyclePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "fixed_toolbar_direction.runtime",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 1290,
+          "required_bindings": [
+            "editing_ap_onstartinputview"
+          ],
+          "runtime_calls": [
+            "FIXED_TOOLBAR_DIRECTION_START"
+          ]
+        }
+      ]
+    },
+    {
       "feature_id": "floating_web_search",
       "public_patch_name": "Floating Web Search",
       "feature_marker": "dev.jason.gboardpatches.feature.floating_web_search",
