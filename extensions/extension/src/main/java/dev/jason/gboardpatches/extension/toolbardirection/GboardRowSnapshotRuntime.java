@@ -24,13 +24,20 @@ import java.lang.ref.WeakReference;
  * until the rebuilt row has been on screen for a short while (or a hard time limit passes, so a
  * row that is really gone never lingers). Everything runs on the main thread from the IME
  * window's pre-draw pass, and every failure removes the picture.
+ *
+ * <p>Gboard can show the rebuilt row before its emojis are loaded, which takes longer on the
+ * first few switches, so the picture stays up until the row has most of its emojis back, not just
+ * until the row itself is back. For the same reason a picture is only taken of a row whose emojis
+ * have settled, so a blank row is never captured.
  */
 final class GboardRowSnapshotRuntime {
     private static final String TAG = "GboardPatches";
     /** How long the rebuilt row must be on screen before the picture is taken away. */
-    static final long REVEAL_MS = 300L;
+    static final long REVEAL_MS = 150L;
     /** Longest the picture may ever stay up. */
-    static final long MAX_SHOW_MS = 700L;
+    static final long MAX_SHOW_MS = 1500L;
+    /** Longest the picture stays up once the row is gone and no new row has come back. */
+    static final long MAX_ABSENT_MS = 900L;
     /** Refresh the picture at most this often while the row is stable. */
     private static final long RECAPTURE_MS = 3000L;
     private static final int MAX_DEPTH = 24;
@@ -43,6 +50,9 @@ final class GboardRowSnapshotRuntime {
     private static WeakReference<View> overlayHost = new WeakReference<>(null);
     private static long overlayShownAt;
     private static long rowBackSince;
+    private static long rowSeenSince;
+    private static int pictureItems;
+    private static int lastItems = -1;
     private static Handler mainHandler;
 
     private GboardRowSnapshotRuntime() {}
@@ -65,12 +75,15 @@ final class GboardRowSnapshotRuntime {
                 trackedRow = new WeakReference<>(rowShown ? row : null);
                 return;
             }
-            if (rowShown) {
+            int items = rowShown ? countItems(row) : 0;
+            boolean settled = items > 0 && items == lastItems;
+            lastItems = items;
+            if (rowShown && settled) {
                 boolean resized = row.getWidth() != pictureBounds.width()
                         || row.getHeight() != pictureBounds.height();
                 if (row != tracked || picture == null || resized
                         || now - capturedAt >= RECAPTURE_MS) {
-                    capture(root, row, now);
+                    capture(root, row, items, now);
                 }
             } else if (row == null) {
                 trackedRow = new WeakReference<>(null);
@@ -85,6 +98,8 @@ final class GboardRowSnapshotRuntime {
     static void clear() {
         removeOverlay();
         trackedRow = new WeakReference<>(null);
+        pictureItems = 0;
+        lastItems = -1;
         if (picture != null) {
             picture.recycle();
             picture = null;
@@ -93,13 +108,21 @@ final class GboardRowSnapshotRuntime {
 
     private static void updateOverlay(View row, long now) {
         boolean rowShown = row != null && row.isShown() && row.getHeight() > 0;
+        boolean filled = rowShown && hasEnoughItems(countItems(row), pictureItems);
         if (rowShown) {
-            if (rowBackSince == 0L) rowBackSince = now;
+            if (rowSeenSince == 0L) rowSeenSince = now;
             trackedRow = new WeakReference<>(row);
+        } else {
+            rowSeenSince = 0L;
+        }
+        if (filled) {
+            if (rowBackSince == 0L) rowBackSince = now;
         } else {
             rowBackSince = 0L;
         }
+        boolean absentTooLong = rowSeenSince == 0L && now - overlayShownAt >= MAX_ABSENT_MS;
         if ((rowBackSince != 0L && now - rowBackSince >= REVEAL_MS)
+                || absentTooLong
                 || now - overlayShownAt >= MAX_SHOW_MS) {
             removeOverlay();
             if (!rowShown) {
@@ -121,6 +144,7 @@ final class GboardRowSnapshotRuntime {
         overlayHost = new WeakReference<>(root);
         overlayShownAt = now;
         rowBackSince = 0L;
+        rowSeenSince = 0L;
         BitmapDrawable shown = drawable;
         handler().postDelayed(() -> {
             if (overlay == shown) removeOverlay();
@@ -134,6 +158,8 @@ final class GboardRowSnapshotRuntime {
         overlay = null;
         overlayHost = new WeakReference<>(null);
         rowBackSince = 0L;
+        rowSeenSince = 0L;
+        lastItems = -1;
         if (drawable != null && host != null) {
             try {
                 host.getOverlay().remove(drawable);
@@ -144,7 +170,34 @@ final class GboardRowSnapshotRuntime {
         }
     }
 
-    private static void capture(View root, View row, long now) {
+    /** Whether a rebuilt row has most of the emojis the picture shows. */
+    static boolean hasEnoughItems(int items, int expected) {
+        if (items <= 0) return false;
+        return items * 4 >= expected * 3;
+    }
+
+    /** Counts the visible, drawn leaf views inside the row: the emojis and buttons it shows. */
+    static int countItems(View view) {
+        return countItems(view, 0);
+    }
+
+    private static int countItems(View view, int depth) {
+        if (view.getVisibility() != View.VISIBLE || view.getAlpha() <= 0f
+                || view.getWidth() <= 0 || view.getHeight() <= 0) {
+            return 0;
+        }
+        if (!(view instanceof ViewGroup group) || group.getChildCount() == 0) {
+            return view instanceof ViewGroup ? 0 : 1;
+        }
+        if (depth >= MAX_DEPTH) return 0;
+        int total = 0;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            total += countItems(group.getChildAt(index), depth + 1);
+        }
+        return total;
+    }
+
+    private static void capture(View root, View row, int items, long now) {
         int width = row.getWidth();
         int height = row.getHeight();
         if (width <= 0 || height <= 0) return;
@@ -164,6 +217,7 @@ final class GboardRowSnapshotRuntime {
         int top = rowLocation[1] - rootLocation[1];
         pictureBounds.set(left, top, left + width, top + height);
         picture = bitmap;
+        pictureItems = items;
         capturedAt = now;
         trackedRow = new WeakReference<>(row);
     }
