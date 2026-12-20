@@ -1,5 +1,5 @@
 {
-  "version": "5.1.0",
+  "version": "5.1.1",
   "patches": [
     {
       "name": "AI Writing Tools",
@@ -134,6 +134,18 @@
       "options": []
     },
     {
+      "name": "Emoji Fast Access in All Apps",
+      "description": "在所有應用程式中顯示表情符號快速存取列。\nShow the emoji fast access row in every app.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Emoji Kitchen Browse",
       "description": "啟用表情符號廚房右側展開瀏覽按鈕\nEnable the Emoji Kitchen expand browse button.",
       "use": true,
@@ -233,6 +245,18 @@
       "name": "FTP Server",
       "description": "新增區域網路 FTP 伺服器，支援檔案瀏覽、傳輸與下載續傳\nAdd a LAN FTP server with file browsing, transfers, and download resume.",
       "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Fixed Toolbar Direction",
+      "description": "切換從右到左與從左到右語言時，鍵盤工具列維持固定方向不翻轉。\nKeep the keyboard toolbar in one direction when switching between RTL and LTR languages.",
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [

@@ -1125,7 +1125,7 @@
     <string name="gboard_patches_fixed_toolbar_direction_entry_summary">Keep the toolbar from flipping when you switch between right-to-left and left-to-right languages.</string>
     <string name="gboard_patches_fixed_toolbar_direction_summary">Gboard mirrors the toolbar row above the keyboard to match the current language. Keep it in one direction for every language instead.</string>
     <string name="gboard_patches_fixed_toolbar_direction_enabled_title">Keep toolbar direction fixed</string>
-    <string name="gboard_patches_fixed_toolbar_direction_enabled_summary">Stops the toolbar and suggestion row from mirroring when the keyboard language changes. Takes effect the next time the keyboard opens.</string>
+    <string name="gboard_patches_fixed_toolbar_direction_enabled_summary">Stops the toolbar, suggestion row and emoji row above it from mirroring when the keyboard language changes. Takes effect the next time the keyboard opens.</string>
     <string name="gboard_patches_fixed_toolbar_direction_value_title">Toolbar direction</string>
     <string name="gboard_patches_fixed_toolbar_direction_value_summary">The direction used for every language.</string>
     <string name="gboard_patches_fixed_toolbar_direction_ltr">Left to right</string>

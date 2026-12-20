@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/jasonwu1994/Gboard-patches/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/jasonwu1994/Gboard-patches?display_name=tag&label=Release&style=for-the-badge"></a>
   <a href="https://github.com/jasonwu1994/Gboard-patches"><img alt="Total downloads" src="https://img.shields.io/github/downloads/jasonwu1994/Gboard-patches/total?label=Downloads&style=for-the-badge"></a>
-  <a href="https://morphe.software/add-source?github=jasonwu1994/Gboard-patches"><img alt="Add to Morphe" src="https://img.shields.io/badge/Morphe-Add%20Source-00A8FF?style=for-the-badge"></a>
+  <a href="https://morphe.software/add-source?github=MatarM0/Gboard-patches"><img alt="Add to Morphe" src="https://img.shields.io/badge/Morphe-Add%20Source-00A8FF?style=for-the-badge"></a>
   <a href="https://github.com/jasonwu1994/Gboard-patches"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jasonwu1994/Gboard-patches?style=social"></a>
 </p>
 
@@ -113,7 +113,7 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 <details>
   <summary><code>Fixed Toolbar Direction</code></summary>
 
-  Keep the toolbar row above the keyboard in one direction when you switch between right-to-left languages (such as Arabic or Hebrew) and left-to-right ones, instead of letting Gboard mirror it. Choose left to right or right to left in Keyboard Layout. The suggestion strip shares that row, so it keeps the same direction too.
+  Keep the toolbar row above the keyboard in one direction when you switch between right-to-left languages (such as Arabic or Hebrew) and left-to-right ones, instead of letting Gboard mirror it. Choose left to right or right to left in Keyboard Layout. The suggestion strip that shares that row and the emoji fast access row above it keep the same direction too.
 </details>
 
 <details>
@@ -337,8 +337,8 @@ Features tailored to Traditional Chinese and Zhuyin input workflows.
 
 Add this repository as a Morphe source:
 
-- [Open in Morphe](https://morphe.software/add-source?github=jasonwu1994/Gboard-patches)
-- Or manually add `https://github.com/jasonwu1994/Gboard-patches`
+- [Open in Morphe](https://morphe.software/add-source?github=MatarM0/Gboard-patches)
+- Or manually add `https://github.com/MatarM0/Gboard-patches`
 
 ## Build
 
