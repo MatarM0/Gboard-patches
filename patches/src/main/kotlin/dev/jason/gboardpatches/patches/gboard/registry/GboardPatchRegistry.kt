@@ -597,6 +597,23 @@ val gboardSecondToolbarRowPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
+val gboardFixedToolbarDirectionPatch = gboardPublicResourcePatch(
+    featureId = "fixed_toolbar_direction",
+    name = "Fixed Toolbar Direction",
+    description = "切換從右到左與從左到右語言時，鍵盤工具列維持固定方向不翻轉。\n" +
+        "Keep the keyboard toolbar in one direction when switching between RTL and LTR languages.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        dev.jason.gboardpatches.patches.gboard.features.toolbardirection.gboardToolbarDirectionFeatureMarkerPatch,
+        dev.jason.gboardpatches.patches.gboard.features.toolbardirection.gboardToolbarDirectionLifecyclePatch,
+    )
+}
+
+@Suppress("unused")
 val gboardDeveloperOptionsPatch = gboardPublicResourcePatch(
     featureId = "developer_options",
     name = "Developer options",
@@ -955,6 +972,7 @@ object GboardPublishedPatchCatalog {
         gboardCustomSymbolsPatch,
         gboardCustomTopRowSwipePatch,
         gboardSecondToolbarRowPatch,
+        gboardFixedToolbarDirectionPatch,
         gboardBackupRestorePatch,
         gboardDeveloperOptionsPatch,
         gboardSymbolsFooterOrderPatch,
