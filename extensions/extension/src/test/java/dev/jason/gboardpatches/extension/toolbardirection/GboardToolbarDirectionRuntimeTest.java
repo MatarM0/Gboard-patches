@@ -68,4 +68,26 @@ public final class GboardToolbarDirectionRuntimeTest {
         GboardToolbarDirectionRuntime.start(null);
         GboardToolbarDirectionRuntime.start(new Object());
     }
+
+    @Test public void rowsAboveTheHeaderFollowButKeysBelowDoNot() {
+        LinearLayout holder = new LinearLayout(context);
+        holder.setOrientation(LinearLayout.VERTICAL);
+        FrameLayout emojiRow = new FrameLayout(context);
+        FrameLayout header = new FrameLayout(context);
+        FrameLayout keys = new FrameLayout(context);
+        holder.addView(emojiRow);
+        holder.addView(header);
+        holder.addView(keys);
+        holder.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        emojiRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        keys.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        emojiRow.layout(0, 0, 100, 40);
+        header.layout(0, 40, 100, 90);
+        keys.layout(0, 90, 100, 300);
+
+        assertTrue(GboardToolbarDirectionRuntime.enforceHeaderArea(header, View.LAYOUT_DIRECTION_LTR));
+        assertEquals(View.LAYOUT_DIRECTION_LTR, emojiRow.getLayoutDirection());
+        assertEquals(View.LAYOUT_DIRECTION_LTR, header.getLayoutDirection());
+        assertEquals(View.LAYOUT_DIRECTION_RTL, keys.getLayoutDirection());
+    }
 }

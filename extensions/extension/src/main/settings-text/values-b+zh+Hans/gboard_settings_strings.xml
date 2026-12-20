@@ -1125,7 +1125,7 @@
     <string name="gboard_patches_fixed_toolbar_direction_entry_summary">在从右到左与从左到右语言之间切换时，工具栏不会跟着翻转。</string>
     <string name="gboard_patches_fixed_toolbar_direction_summary">Gboard 会按当前语言镜像翻转键盘上方的工具栏。改为在所有语言中保持同一个方向。</string>
     <string name="gboard_patches_fixed_toolbar_direction_enabled_title">固定工具栏方向</string>
-    <string name="gboard_patches_fixed_toolbar_direction_enabled_summary">切换键盘语言时，工具栏和候选词栏不再镜像翻转。下次打开键盘时生效。</string>
+    <string name="gboard_patches_fixed_toolbar_direction_enabled_summary">切换键盘语言时，工具栏、候选词栏及其上方的表情符号栏不再镜像翻转。下次打开键盘时生效。</string>
     <string name="gboard_patches_fixed_toolbar_direction_value_title">工具栏方向</string>
     <string name="gboard_patches_fixed_toolbar_direction_value_summary">所有语言都使用的方向。</string>
     <string name="gboard_patches_fixed_toolbar_direction_ltr">从左到右</string>

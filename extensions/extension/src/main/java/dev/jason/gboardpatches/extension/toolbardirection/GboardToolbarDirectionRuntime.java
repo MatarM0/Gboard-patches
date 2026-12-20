@@ -19,8 +19,8 @@ import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailabili
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 
 /**
- * Keeps Gboard's keyboard header (the toolbar row and the suggestion strip that shares it) in one
- * fixed layout direction, so switching between right-to-left and left-to-right languages no longer
+ * Keeps Gboard's keyboard header (the toolbar row and the suggestion strip that shares it) and the
+ * rows stacked above it, such as the emoji fast access row, in one fixed layout direction, so switching between right-to-left and left-to-right languages no longer
  * mirrors the toolbar buttons.
  *
  * <p>Gboard resolves the header's layout direction from the active language. The header holder is
@@ -102,7 +102,7 @@ public final class GboardToolbarDirectionRuntime {
                 scheduleRetry(service, snapshot, generation, attempt);
                 return;
             }
-            enforce(header, snapshot.layoutDirection());
+            enforceHeaderArea(header, snapshot.layoutDirection());
         } catch (Throwable failure) {
             logWarningSafely("Failed to fix toolbar direction", failure);
         }
@@ -156,7 +156,7 @@ public final class GboardToolbarDirectionRuntime {
             View root = rootRef.get();
             if (!snapshot.enabled || root == null) return true;
             View header = findHeaderHolder(root);
-            if (header == null || !enforce(header, snapshot.layoutDirection())) {
+            if (header == null || !enforceHeaderArea(header, snapshot.layoutDirection())) {
                 cancelledFrames = 0;
                 return true;
             }
@@ -189,7 +189,38 @@ public final class GboardToolbarDirectionRuntime {
         preDrawListener = null;
     }
 
-    /** Forces {@code direction} on the header and any descendant that resolved otherwise. */
+    /**
+     * Forces {@code direction} on the header and on every row stacked above it inside the IME
+     * window, such as the emoji fast access row, without touching the keys below the header.
+     */
+    static boolean enforceHeaderArea(View header, int direction) {
+        boolean changed = enforce(header, direction);
+        View child = header;
+        android.view.ViewParent parent = header.getParent();
+        int depth = 0;
+        while (parent instanceof ViewGroup group && depth++ < MAX_DEPTH) {
+            int childTop = child.getTop();
+            for (int index = 0; index < group.getChildCount(); index++) {
+                View sibling = group.getChildAt(index);
+                if (sibling == child || sibling.getVisibility() == View.GONE) continue;
+                if (isAbove(sibling, childTop)) {
+                    changed |= enforce(sibling, direction);
+                }
+            }
+            child = group;
+            parent = group.getParent();
+        }
+        return changed;
+    }
+
+    /** A sibling that ends at or above the top edge of {@code childTop} in the same parent. */
+    static boolean isAbove(View sibling, int childTop) {
+        int height = sibling.getHeight();
+        if (height <= 0) return false;
+        return sibling.getBottom() + Math.round(sibling.getTranslationY()) <= childTop;
+    }
+
+    /** Forces {@code direction} on the view and any descendant that resolved otherwise. */
     static boolean enforce(View header, int direction) {
         return enforceRecursive(header, direction, 0);
     }
