@@ -1004,8 +1004,6 @@
     <string name="gboard_edit_ap_arrow_up">Haut</string>
     <string name="gboard_edit_ap_arrow_down">Bas</string>
     <string name="gboard_edit_ap_autofill">Saisie automatique des mots de passe</string>
-    <string name="gboard_edit_ap_passwords">Ouvrir le gestionnaire de mots de passe</string>
-    <string name="gboard_edit_ap_passwords_missing">Aucun gestionnaire de mots de passe trouvé</string>
     <string name="gboard_edit_ap_error">Paramètres des boutons d\'édition indisponibles. Rouvrez les paramètres et réessayez.</string>
     <string name="gboard_edit_ap_select_all_unselected_title">Tout sélectionner quand rien n\'est sélectionné</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">Lorsqu\'aucun texte n\'est sélectionné, les boutons Copier/Couper de la barre d\'outils copient ou coupent tout le texte du champ de saisie.</string>
@@ -1023,7 +1021,6 @@
     <string name="gboard_edit_ap_label_arrow_up">Haut</string>
     <string name="gboard_edit_ap_label_arrow_down">Bas</string>
     <string name="gboard_edit_ap_label_autofill">Saisie auto</string>
-    <string name="gboard_edit_ap_label_passwords">Mots de passe</string>
     <string name="gboard_patches_section_settings">Paramètres</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Redémarrer Gboard (%1$d modification en attente d\'application)</item>

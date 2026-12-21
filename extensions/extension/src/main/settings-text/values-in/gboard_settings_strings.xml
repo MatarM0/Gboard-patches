@@ -1002,8 +1002,6 @@
     <string name="gboard_edit_ap_arrow_up">Atas</string>
     <string name="gboard_edit_ap_arrow_down">Bawah</string>
     <string name="gboard_edit_ap_autofill">Isi otomatis sandi</string>
-    <string name="gboard_edit_ap_passwords">Buka pengelola sandi</string>
-    <string name="gboard_edit_ap_passwords_missing">Aplikasi pengelola sandi tidak ditemukan</string>
     <string name="gboard_edit_ap_error">Setelan tombol edit tidak tersedia. Buka ulang setelan lalu coba lagi.</string>
     <string name="gboard_edit_ap_select_all_unselected_title">Pilih semua saat tidak ada yang dipilih</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">Saat tidak ada teks yang dipilih, tombol Salin/Potong pada bilah alat akan menyalin atau memotong seluruh teks di kolom input.</string>
@@ -1021,7 +1019,6 @@
     <string name="gboard_edit_ap_label_arrow_up">Atas</string>
     <string name="gboard_edit_ap_label_arrow_down">Bawah</string>
     <string name="gboard_edit_ap_label_autofill">Isi otomatis</string>
-    <string name="gboard_edit_ap_label_passwords">Sandi</string>
     <string name="gboard_patches_section_settings">Setelan</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="other">Mulai ulang Gboard (%1$d perubahan menunggu diterapkan)</item>

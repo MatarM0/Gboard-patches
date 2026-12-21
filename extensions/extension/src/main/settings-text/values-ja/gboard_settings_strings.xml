@@ -1002,8 +1002,6 @@
     <string name="gboard_edit_ap_arrow_up">上へ</string>
     <string name="gboard_edit_ap_arrow_down">下へ</string>
     <string name="gboard_edit_ap_autofill">パスワードを自動入力</string>
-    <string name="gboard_edit_ap_passwords">パスワード マネージャーを開く</string>
-    <string name="gboard_edit_ap_passwords_missing">パスワード マネージャー アプリが見つかりません</string>
     <string name="gboard_edit_ap_error">編集ボタン設定を利用できません。設定を開き直して、もう一度お試しください。</string>
     <string name="gboard_edit_ap_select_all_unselected_title">未選択時にすべて選択</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">テキストが選択されていない場合、ツールバーのコピー／切り取りボタンで入力欄の全テキストをコピーまたは切り取ります。</string>
@@ -1021,7 +1019,6 @@
     <string name="gboard_edit_ap_label_arrow_up">上へ</string>
     <string name="gboard_edit_ap_label_arrow_down">下へ</string>
     <string name="gboard_edit_ap_label_autofill">自動入力</string>
-    <string name="gboard_edit_ap_label_passwords">パスワード</string>
     <string name="gboard_patches_section_settings">設定</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="other">Gboard を再起動（%1$d 件の変更が未適用）</item>
