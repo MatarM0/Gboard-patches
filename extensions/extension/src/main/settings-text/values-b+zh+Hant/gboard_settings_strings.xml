@@ -1003,6 +1003,9 @@
     <string name="gboard_edit_ap_arrow_right">向右</string>
     <string name="gboard_edit_ap_arrow_up">向上</string>
     <string name="gboard_edit_ap_arrow_down">向下</string>
+    <string name="gboard_edit_ap_autofill">自動填入密碼</string>
+    <string name="gboard_edit_ap_passwords">開啟密碼管理工具</string>
+    <string name="gboard_edit_ap_passwords_missing">找不到密碼管理應用程式</string>
     <string name="gboard_edit_ap_error">編輯按鈕設定無法載入，請重新開啟設定再試一次。</string>
     <string name="gboard_edit_ap_select_all_unselected_title">未選取時自動全選</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">未選取文字時，工具列的複製/剪下會複製或剪下輸入框內的全部文字。</string>
@@ -1019,6 +1022,8 @@
     <string name="gboard_edit_ap_label_arrow_right">向右</string>
     <string name="gboard_edit_ap_label_arrow_up">向上</string>
     <string name="gboard_edit_ap_label_arrow_down">向下</string>
+    <string name="gboard_edit_ap_label_autofill">自動填入</string>
+    <string name="gboard_edit_ap_label_passwords">密碼</string>
     <string name="gboard_patches_section_settings">設定</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">重新啟動 Gboard（有 %1$d 項變更待套用）</item>

@@ -1007,6 +1007,9 @@
     <string name="gboard_edit_ap_arrow_right">Вправо</string>
     <string name="gboard_edit_ap_arrow_up">Вверх</string>
     <string name="gboard_edit_ap_arrow_down">Вниз</string>
+    <string name="gboard_edit_ap_autofill">Автозаполнение паролей</string>
+    <string name="gboard_edit_ap_passwords">Открыть менеджер паролей</string>
+    <string name="gboard_edit_ap_passwords_missing">Приложение для управления паролями не найдено</string>
     <string name="gboard_edit_ap_error">Настройки кнопок редактирования недоступны. Закройте и снова откройте настройки, затем повторите попытку.</string>
     <string name="gboard_edit_ap_select_all_unselected_title">Выбирать всё, если ничего не выделено</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">Если текст не выделен, кнопки «Копировать» и «Вырезать» на панели копируют или вырезают весь текст в поле ввода.</string>
@@ -1023,6 +1026,8 @@
     <string name="gboard_edit_ap_label_arrow_right">Вправо</string>
     <string name="gboard_edit_ap_label_arrow_up">Вверх</string>
     <string name="gboard_edit_ap_label_arrow_down">Вниз</string>
+    <string name="gboard_edit_ap_label_autofill">Автозаполнение</string>
+    <string name="gboard_edit_ap_label_passwords">Пароли</string>
     <string name="gboard_patches_section_settings">Настройки</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Перезапустить Gboard (ожидает применения %1$d изменение)</item>
