@@ -41,10 +41,6 @@ public final class EditorActionSession {
             BooleanSupplier current = () -> editor.connection() == connection
                     && generation == expectedGeneration && active.get() == editor;
             InputMethodService service = editor.inputMethodService();
-            if (action.dispatchType == EditorAction.DispatchType.OPEN_PASSWORD_MANAGER) {
-                return current.getAsBoolean()
-                        && GboardPasswordManagerLauncher.open(service);
-            }
             if (action.dispatchType == EditorAction.DispatchType.KEY_EVENT) {
                 return service == null
                         ? GboardEditorActions.sendKey(connection, action.keyCode, current)
