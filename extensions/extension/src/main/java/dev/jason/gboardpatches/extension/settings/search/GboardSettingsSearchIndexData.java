@@ -185,7 +185,6 @@ final class GboardSettingsSearchIndexData {
             {15, R.string.gboard_edit_ap_arrow_up, 0, 0},
             {15, R.string.gboard_edit_ap_arrow_down, 0, 0},
             {15, R.string.gboard_edit_ap_autofill, 0, 0},
-            {15, R.string.gboard_edit_ap_passwords, 0, 0},
             {15, R.string.gboard_edit_ap_select_all_unselected_title, R.string.gboard_edit_ap_select_all_unselected_summary, 0},
             {16, R.string.gboard_patches_cursor_trackpad_title, R.string.gboard_patches_cursor_trackpad_summary, 1},
             {17, R.string.gboard_patches_ocr_title, R.string.gboard_patches_ocr_summary, 1},

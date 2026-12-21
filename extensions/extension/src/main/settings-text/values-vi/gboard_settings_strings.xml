@@ -1002,8 +1002,6 @@
     <string name="gboard_edit_ap_arrow_up">Lên</string>
     <string name="gboard_edit_ap_arrow_down">Xuống</string>
     <string name="gboard_edit_ap_autofill">Tự động điền mật khẩu</string>
-    <string name="gboard_edit_ap_passwords">Mở trình quản lý mật khẩu</string>
-    <string name="gboard_edit_ap_passwords_missing">Không tìm thấy ứng dụng quản lý mật khẩu</string>
     <string name="gboard_edit_ap_error">Cài đặt nút chỉnh sửa không khả dụng. Hãy mở lại cài đặt và thử lại.</string>
     <string name="gboard_edit_ap_select_all_unselected_title">Chọn tất cả khi chưa bôi đen</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">Khi chưa chọn văn bản nào, các nút Sao chép/Cắt trên thanh công cụ sẽ sao chép hoặc cắt toàn bộ văn bản trong ô nhập.</string>
@@ -1021,7 +1019,6 @@
     <string name="gboard_edit_ap_label_arrow_up">Lên</string>
     <string name="gboard_edit_ap_label_arrow_down">Xuống</string>
     <string name="gboard_edit_ap_label_autofill">Tự động điền</string>
-    <string name="gboard_edit_ap_label_passwords">Mật khẩu</string>
     <string name="gboard_patches_section_settings">Cài đặt</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="other">Khởi động lại Gboard (%1$d thay đổi đang chờ áp dụng)</item>

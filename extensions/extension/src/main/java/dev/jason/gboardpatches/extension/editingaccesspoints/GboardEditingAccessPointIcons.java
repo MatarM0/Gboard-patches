@@ -130,12 +130,6 @@ public final class GboardEditingAccessPointIcons {
                     + "L20,8.47 19.15,7l-1.3,0.75 0.85,1.47H17v1.5h1.7l-0.85,1.48 1.3,0.75"
                     + " 0.85,-1.48 0.85,1.48 1.3,-0.75 -0.85,-1.48H23v-1.5z";
 
-    // Material "key": the password manager's vault.
-    private static final String PATH_PASSWORDS =
-            "M21,10h-8.35C11.83,7.67 9.61,6 7,6c-3.31,0 -6,2.69 -6,6s2.69,6 6,6"
-                    + "c2.61,0 4.83,-1.67 5.65,-4H13l2,2 2,-2 2,2 4,-4.04L21,10z"
-                    + "M7,15c-1.65,0 -3,-1.35 -3,-3s1.35,-3 3,-3 3,1.35 3,3 -1.35,3 -3,3z";
-
     private GboardEditingAccessPointIcons() {
     }
 
@@ -224,8 +218,6 @@ public final class GboardEditingAccessPointIcons {
                 return new IconSpec(PATH_ARROW_DOWN, VIEWPORT_960, false);
             case "text_edit_autofill":
                 return new IconSpec(PATH_AUTOFILL, VIEWPORT_24, false);
-            case "text_edit_passwords":
-                return new IconSpec(PATH_PASSWORDS, VIEWPORT_24, false);
             default:
                 return null;
         }

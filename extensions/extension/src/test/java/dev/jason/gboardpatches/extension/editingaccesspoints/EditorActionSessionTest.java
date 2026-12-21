@@ -43,8 +43,6 @@ public class EditorActionSessionTest {
 
     @Test public void dispatchesEachActionExactlyOnce() {
         for (EditorAction action : EditorAction.values()) {
-            // Opening the password manager starts an activity; it never touches the editor.
-            if (action.dispatchType == EditorAction.DispatchType.OPEN_PASSWORD_MANAGER) continue;
             EditorActionSession session = new EditorActionSession();
             InputConnection connection = connection("文字 text", true, null);
             EditorActionSession.Editor editor = () -> connection;

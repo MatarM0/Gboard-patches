@@ -19,14 +19,11 @@ public enum EditorAction {
     ARROW_DOWN("text_edit_arrow_down", DispatchType.KEY_EVENT, KeyEvent.KEYCODE_DPAD_DOWN, false),
     // Asks the app's text field for the system autofill picker (Samsung Pass, Google, Bitwarden…),
     // the same request as the field's own "Autofill" menu item.
-    AUTOFILL("text_edit_autofill", DispatchType.CONTEXT_MENU, android.R.id.autofill, false),
-    // Opens the password manager app itself, to look a login up when autofill has nothing to offer.
-    PASSWORDS("text_edit_passwords", DispatchType.OPEN_PASSWORD_MANAGER, 0, false);
+    AUTOFILL("text_edit_autofill", DispatchType.CONTEXT_MENU, android.R.id.autofill, false);
 
     public enum DispatchType {
         CONTEXT_MENU,
-        KEY_EVENT,
-        OPEN_PASSWORD_MANAGER
+        KEY_EVENT
     }
 
     public final String token;
