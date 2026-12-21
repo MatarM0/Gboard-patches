@@ -93,6 +93,11 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
   Home/End, Tab, and arrows to the menu. Drag them to the top toolbar and use them with
   different keyboard languages in supported editors. Button labels follow the Patches
   settings language.
+
+  Two optional password buttons (off by default): **Autofill** asks the text field for
+  the system autofill picker, so Samsung Pass (or whichever autofill service is set)
+  offers your saved logins even when its suggestion did not pop up on its own.
+  **Passwords** opens the autofill service's app, or Samsung Pass, to look a login up.
 </details>
 
 <details>

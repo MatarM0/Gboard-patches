@@ -1003,6 +1003,9 @@
     <string name="gboard_edit_ap_arrow_right">Derecha</string>
     <string name="gboard_edit_ap_arrow_up">Arriba</string>
     <string name="gboard_edit_ap_arrow_down">Abajo</string>
+    <string name="gboard_edit_ap_autofill">Autocompletar contraseñas</string>
+    <string name="gboard_edit_ap_passwords">Abrir gestor de contraseñas</string>
+    <string name="gboard_edit_ap_passwords_missing">No se ha encontrado ningún gestor de contraseñas</string>
     <string name="gboard_edit_ap_error">La configuración de los botones de edición no está disponible. Vuelve a abrir la configuración e inténtalo de nuevo.</string>
     <string name="gboard_edit_ap_select_all_unselected_title">Seleccionar todo cuando no haya nada seleccionado</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">Cuando no haya texto seleccionado, los botones Copiar/Cortar de la barra de herramientas copian o cortan todo el texto del campo de entrada.</string>
@@ -1019,6 +1022,8 @@
     <string name="gboard_edit_ap_label_arrow_right">Derecha</string>
     <string name="gboard_edit_ap_label_arrow_up">Arriba</string>
     <string name="gboard_edit_ap_label_arrow_down">Abajo</string>
+    <string name="gboard_edit_ap_label_autofill">Autocompletar</string>
+    <string name="gboard_edit_ap_label_passwords">Contraseñas</string>
     <string name="gboard_patches_section_settings">Configuración</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Reiniciar Gboard (%1$d cambio pendiente por aplicar)</item>

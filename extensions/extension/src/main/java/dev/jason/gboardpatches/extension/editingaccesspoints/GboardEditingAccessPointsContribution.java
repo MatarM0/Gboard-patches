@@ -87,6 +87,8 @@ public final class GboardEditingAccessPointsContribution {
             case ARROW_RIGHT -> R.string.gboard_edit_ap_label_arrow_right;
             case ARROW_UP -> R.string.gboard_edit_ap_label_arrow_up;
             case ARROW_DOWN -> R.string.gboard_edit_ap_label_arrow_down;
+            case AUTOFILL -> R.string.gboard_edit_ap_label_autofill;
+            case PASSWORDS -> R.string.gboard_edit_ap_label_passwords;
         };
     }
 
@@ -106,6 +108,8 @@ public final class GboardEditingAccessPointsContribution {
             case ARROW_RIGHT -> "Right";
             case ARROW_UP -> "Up";
             case ARROW_DOWN -> "Down";
+            case AUTOFILL -> "Autofill";
+            case PASSWORDS -> "Passwords";
         };
     }
 
