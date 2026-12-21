@@ -1,6 +1,5 @@
 package dev.jason.gboardpatches.extension.editingaccesspoints;
 
-import android.app.ActivityOptions;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -8,12 +7,8 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.XmlResourceParser;
-import android.graphics.Rect;
-import android.os.Bundle;
-import android.util.DisplayMetrics;
 import android.provider.Settings;
 import android.widget.Toast;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import org.xmlpull.v1.XmlPullParser;
@@ -24,8 +19,7 @@ import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
  * Opens the password manager: the autofill service's app or Samsung Pass when either has a home
  * screen, else the autofill service's own settings screen, else (with Samsung Pass installed) the
  * Security settings page that holds Samsung Pass. The patch's manifest queries make these
- * packages visible, so only screens that exist are started. Each screen is asked to open as a
- * floating pop-up window, so the app behind it stays in view.
+ * packages visible, so only screens that exist are started.
  */
 public final class GboardPasswordManagerLauncher {
     static final String AUTOFILL_SERVICE_SETTING = "autofill_service";
@@ -33,8 +27,6 @@ public final class GboardPasswordManagerLauncher {
     private static final String AUTOFILL_SERVICE_ACTION =
             "android.service.autofill.AutofillService";
     private static final String AUTOFILL_META_DATA = "android.autofill";
-    // android.app.WindowConfiguration.WINDOWING_MODE_FREEFORM
-    static final int WINDOWING_MODE_FREEFORM = 5;
     private static final String ANDROID_NS = "http://schemas.android.com/apk/res/android";
 
     private GboardPasswordManagerLauncher() {}
@@ -140,46 +132,12 @@ public final class GboardPasswordManagerLauncher {
     }
 
     private static boolean start(Context context, Intent intent) {
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-        Bundle popup = popupOptions(context);
-        if (popup != null) {
-            try {
-                context.startActivity(intent, popup);
-                return true;
-            } catch (Throwable ignored) {
-                // No pop-up window support here: open it full screen instead.
-            }
-        }
         try {
-            context.startActivity(intent);
+            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                    | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
             return true;
         } catch (Throwable ignored) {
             return false;
         }
-    }
-
-    /**
-     * Asks for a floating window (Samsung "pop-up view", Android freeform) over the top part of
-     * the screen. Devices without freeform windows ignore it and open the screen full size.
-     */
-    static Bundle popupOptions(Context context) {
-        try {
-            DisplayMetrics metrics = context.getResources().getDisplayMetrics();
-            Rect bounds = popupBounds(metrics.widthPixels, metrics.heightPixels);
-            ActivityOptions options = ActivityOptions.makeBasic().setLaunchBounds(bounds);
-            Method mode = ActivityOptions.class.getMethod("setLaunchWindowingMode", int.class);
-            mode.invoke(options, WINDOWING_MODE_FREEFORM);
-            return options.toBundle();
-        } catch (Throwable ignored) {
-            return null;
-        }
-    }
-
-    static Rect popupBounds(int width, int height) {
-        int popupWidth = Math.round(width * 0.9f);
-        int popupHeight = Math.round(height * 0.55f);
-        int left = (width - popupWidth) / 2;
-        int top = Math.round(height * 0.06f);
-        return new Rect(left, top, left + popupWidth, top + popupHeight);
     }
 }

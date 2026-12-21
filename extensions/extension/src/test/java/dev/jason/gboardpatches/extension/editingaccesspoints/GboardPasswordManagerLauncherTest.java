@@ -8,7 +8,6 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
-import android.graphics.Rect;
 import android.provider.Settings;
 import android.view.inputmethod.InputConnection;
 import java.lang.reflect.Proxy;
@@ -77,11 +76,6 @@ public class GboardPasswordManagerLauncherTest {
         assertTrue(GboardPasswordManagerLauncher.open(app));
         assertEquals(Settings.ACTION_SECURITY_SETTINGS,
                 Shadows.shadowOf(app).getNextStartedActivity().getAction());
-    }
-
-    @Test public void popupIsACentredWindowOverTheTopOfTheScreen() {
-        Rect bounds = GboardPasswordManagerLauncher.popupBounds(1000, 2000);
-        assertEquals(new Rect(50, 120, 950, 1220), bounds);
     }
 
     @Test public void nothingInstalledStartsNothing() {
