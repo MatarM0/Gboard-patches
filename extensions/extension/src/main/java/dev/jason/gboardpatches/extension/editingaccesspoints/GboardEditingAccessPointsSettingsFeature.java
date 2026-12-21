@@ -102,6 +102,8 @@ public final class GboardEditingAccessPointsSettingsFeature
             case ARROW_RIGHT -> R.string.gboard_edit_ap_arrow_right;
             case ARROW_UP -> R.string.gboard_edit_ap_arrow_up;
             case ARROW_DOWN -> R.string.gboard_edit_ap_arrow_down;
+            case AUTOFILL -> R.string.gboard_edit_ap_autofill;
+            case PASSWORDS -> R.string.gboard_edit_ap_passwords;
         };
     }
 
