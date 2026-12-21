@@ -2,7 +2,6 @@ package dev.jason.gboardpatches.patches.gboard.registry
 
 import dev.jason.gboardpatches.patches.gboard.features.editingaccesspoints.gboardEditingAccessPointsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.editingaccesspoints.gboardEditingAccessPointsFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.editingaccesspoints.gboardEditingAccessPointsManifestPatch
 import dev.jason.gboardpatches.patches.gboard.shared.accesspoint.gboardAccessPointContributionsPatch
 import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardTargetAdmission
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeAbiCatalog
@@ -19,7 +18,6 @@ class GboardEditingAccessPointsPatchContractTest {
         assertTrue(patch.default)
         assertTrue(patch.dependencies.contains(gboardEditingAccessPointsLifecyclePatch))
         assertTrue(patch.dependencies.contains(gboardEditingAccessPointsFeatureMarkerPatch))
-        assertTrue(patch.dependencies.contains(gboardEditingAccessPointsManifestPatch))
         assertTrue(patch.dependencies.contains(gboardAccessPointContributionsPatch))
         val publicNames = GboardPublishedPatchCatalog.morpheRegistrations.mapNotNull { it.name }
         assertTrue(patch.dependencies.none { it.name in publicNames })

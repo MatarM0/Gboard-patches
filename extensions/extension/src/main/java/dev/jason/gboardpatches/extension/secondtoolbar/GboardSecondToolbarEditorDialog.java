@@ -313,7 +313,6 @@ final class GboardSecondToolbarEditorDialog {
             case "text_edit_arrow_up" -> R.string.gboard_edit_ap_label_arrow_up;
             case "text_edit_arrow_down" -> R.string.gboard_edit_ap_label_arrow_down;
             case "text_edit_autofill" -> R.string.gboard_edit_ap_label_autofill;
-            case "text_edit_passwords" -> R.string.gboard_edit_ap_label_passwords;
             default -> 0;
         };
     }

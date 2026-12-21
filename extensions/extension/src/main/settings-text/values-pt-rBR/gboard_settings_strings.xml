@@ -1004,8 +1004,6 @@
     <string name="gboard_edit_ap_arrow_up">Cima</string>
     <string name="gboard_edit_ap_arrow_down">Baixo</string>
     <string name="gboard_edit_ap_autofill">Preencher senhas automaticamente</string>
-    <string name="gboard_edit_ap_passwords">Abrir gerenciador de senhas</string>
-    <string name="gboard_edit_ap_passwords_missing">Nenhum app gerenciador de senhas encontrado</string>
     <string name="gboard_edit_ap_error">Configurações dos botões de edição indisponíveis. Reabra as configurações e tente novamente.</string>
     <string name="gboard_edit_ap_select_all_unselected_title">Selecionar tudo quando nada estiver selecionado</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">Quando nenhum texto estiver selecionado, os botões Copiar/Recortar da barra de ferramentas copiam ou recortam todo o texto no campo de entrada.</string>
@@ -1023,7 +1021,6 @@
     <string name="gboard_edit_ap_label_arrow_up">Cima</string>
     <string name="gboard_edit_ap_label_arrow_down">Baixo</string>
     <string name="gboard_edit_ap_label_autofill">Preencher</string>
-    <string name="gboard_edit_ap_label_passwords">Senhas</string>
     <string name="gboard_patches_section_settings">Configurações</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Reiniciar o Gboard (%1$d alteração pendente)</item>

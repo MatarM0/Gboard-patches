@@ -1004,8 +1004,6 @@
     <string name="gboard_edit_ap_arrow_up">Hoch</string>
     <string name="gboard_edit_ap_arrow_down">Runter</string>
     <string name="gboard_edit_ap_autofill">Passwörter automatisch ausfüllen</string>
-    <string name="gboard_edit_ap_passwords">Passwortmanager öffnen</string>
-    <string name="gboard_edit_ap_passwords_missing">Keine Passwortmanager-App gefunden</string>
     <string name="gboard_edit_ap_error">Einstellungen für Bearbeitungsschaltflächen nicht verfügbar. Öffne die Einstellungen erneut und versuche es noch einmal.</string>
     <string name="gboard_edit_ap_select_all_unselected_title">Alles auswählen, wenn nichts markiert ist</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">Wenn kein Text markiert ist, kopieren oder schneiden die Schaltflächen Kopieren/Ausschneiden in der Symbolleiste den gesamten Text im Eingabefeld aus.</string>
@@ -1023,7 +1021,6 @@
     <string name="gboard_edit_ap_label_arrow_up">Hoch</string>
     <string name="gboard_edit_ap_label_arrow_down">Runter</string>
     <string name="gboard_edit_ap_label_autofill">Ausfüllen</string>
-    <string name="gboard_edit_ap_label_passwords">Passwörter</string>
     <string name="gboard_patches_section_settings">Einstellungen</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Gboard neu starten (%1$d ausstehende Änderung)</item>
